@@ -1,0 +1,18 @@
+name: swde_test_autoscraper
+description: >-
+  SWDE frozen test split, AutoScraper (EMNLP 2024) with its model calls on the OpenAI adapter; recorded as not run when it cannot be made to run in bounded effort. Budget-limited to 8 test sites, one per vertical.
+dataset: swde
+selection:
+  split: test
+  sites: [auto-automotive, book-barnesandnoble, camera-buy, job-hotjobs, movie-boxofficemojo, nbaplayer-foxsports, restaurant-gayot, university-collegeprowler]   # first test site per vertical (budget)
+method:
+  kind: baseline
+  baseline: autoscraper
+models:                      # pinned; same main model as ditto so the comparison is fair
+  baseline: openai/gpt-6.1-sol
+budget_usd: 5.0           # real (uncached) spend cap; sites are run round-robin across verticals
+sample:
+  pages_per_site: 10          # seeded sample per site (budget-limited; planned 200); baselines run on it, ditto also scores it
+seeds:
+  run: 1                     # page samples (identical across ditto and baselines)
+  synth: 1
